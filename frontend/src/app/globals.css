@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --notch: 16px;
+}
+
+/* Boarding-pass stub: a circular notch cut into the left and right edges,
+   like a ticket perforation. Used on itinerary day cards and trip cards. */
+.ticket-stub {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid rgba(32, 28, 22, 0.12);
+}
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: var(--notch);
+  height: var(--notch);
+  background: #f6efe3;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.ticket-stub::before {
+  left: calc(var(--notch) / -2);
+}
+.ticket-stub::after {
+  right: calc(var(--notch) / -2);
+}
+
+/* Dashed perforation line, used between a ticket's main body and its stub */
+.perforated-edge {
+  border-left: 2px dashed rgba(32, 28, 22, 0.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid theme('colors.terracotta');
+  outline-offset: 2px;
+}
