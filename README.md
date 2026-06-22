@@ -87,9 +87,7 @@ npm run dev                        # http://localhost:3000
 3. Confirm CORS: the backend only accepts requests from the origin(s)
    listed in `CLIENT_ORIGIN`.
 
-> **Deployment link:** _add your live URL here before submitting_
-> **Video walkthrough:** _add your video link here before submitting_
-
+>4. **Deployment link:** _(https://ai-travel-planner-orpin.vercel.app)
 ## 5. Architecture
 
 ```
